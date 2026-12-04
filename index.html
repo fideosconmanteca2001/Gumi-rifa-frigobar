@@ -80,16 +80,11 @@
       box-shadow: 0 6px 0 var(--purple-dark);
     }
 
-    .title-wrap {
-      margin-bottom: 6px;
-    }
-
     .title-top {
       font-family: 'Fredoka', sans-serif;
       font-size: clamp(1.35rem, 6.2vw, 1.75rem);
       font-weight: 800;
       color: var(--purple-dark);
-      letter-spacing: 0.5px;
       line-height: 1.05;
       text-transform: uppercase;
     }
@@ -112,7 +107,7 @@
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin: 6px 0 8px;
       text-transform: uppercase;
     }
 
@@ -125,7 +120,6 @@
       font-size: 0.84rem;
       font-weight: 900;
       margin-bottom: 6px;
-      box-shadow: 0 3px 0 rgba(59, 24, 95, 0.35);
     }
 
     .delivery-note {
@@ -150,15 +144,12 @@
       box-shadow: 0 3px 0 var(--purple-dark);
     }
 
-    .price-box.promo {
-      background: #fef08a;
-    }
+    .price-box.promo { background: #fef08a; }
 
     .price-box span {
       display: block;
       font-size: 0.68rem;
       font-weight: 900;
-      color: var(--purple-dark);
       text-transform: uppercase;
     }
 
@@ -179,25 +170,9 @@
       gap: 6px;
     }
 
-    .alias-info {
-      text-align: left;
-      min-width: 0;
-    }
-
-    .alias-info small {
-      display: block;
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: #6b21a8;
-    }
-
-    .alias-info strong {
-      color: var(--purple-dark);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.92rem;
-      font-weight: 900;
-      word-break: break-all;
-    }
+    .alias-info { text-align: left; }
+    .alias-info small { display: block; font-size: 0.68rem; font-weight: 800; color: #6b21a8; }
+    .alias-info strong { font-family: monospace; font-size: 0.92rem; font-weight: 900; }
 
     .btn-copy {
       background: var(--pink);
@@ -208,14 +183,7 @@
       font-weight: 900;
       font-size: 0.78rem;
       cursor: pointer;
-      white-space: nowrap;
       box-shadow: 0 3px 0 var(--purple-dark);
-      flex-shrink: 0;
-    }
-
-    .btn-copy:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--purple-dark);
     }
 
     .stats-bar {
@@ -226,46 +194,38 @@
       padding: 9px 10px;
       border-radius: 14px;
       margin-bottom: 10px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       border: 2.5px solid var(--purple-dark);
       box-shadow: 0 4px 0 var(--purple-dark);
     }
 
-    .legend {
-      display: flex;
-      gap: 10px;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 4px;
-      border: 1.5px solid var(--purple-dark);
-    }
-
+    .legend { display: flex; gap: 8px; flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid var(--purple-dark); }
     .dot.free { background: #34d399; }
+    .dot.reserved { background: #fde047; }
     .dot.taken { background: #e2e8f0; }
 
     .filter-btn {
       background: #fff;
       border: 2px solid var(--purple-dark);
-      color: var(--purple-dark);
       padding: 4px 9px;
       border-radius: 9px;
       font-size: 0.74rem;
       font-weight: 800;
       cursor: pointer;
     }
+    .filter-btn.active { background: var(--yellow); }
 
-    .filter-btn.active {
-      background: var(--yellow);
+    .loading-msg {
+      text-align: center;
+      background: var(--cream);
+      border: 2.5px solid var(--purple-dark);
+      border-radius: 14px;
+      padding: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
     }
 
     .grid {
@@ -277,76 +237,36 @@
 
     .num-btn {
       width: 100%;
-      min-width: 0;
       height: 52px;
       border: 2.5px solid var(--purple-dark);
       border-radius: 12px;
       cursor: pointer;
-      transition: transform 0.08s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 2px;
-      user-select: none;
       overflow: hidden;
     }
 
-    .num-btn.free {
-      background: #34d399;
-      color: var(--purple-dark);
-      box-shadow: 0 3px 0 var(--purple-dark);
-    }
+    .num-btn.free { background: #34d399; box-shadow: 0 3px 0 var(--purple-dark); }
+    .num-btn.selected { background: var(--yellow); box-shadow: 0 3px 0 var(--purple-dark); transform: scale(1.03); }
+    .num-btn.reserved { background: #fef08a; border-color: rgba(59, 24, 95, 0.6); color: #854d0e; }
+    .num-btn.taken { background: rgba(255, 248, 231, 0.72); border-color: rgba(59, 24, 95, 0.45); color: #64748b; }
 
-    .num-btn.free:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--purple-dark);
-    }
-
-    .num-btn.selected {
-      background: var(--yellow);
-      color: var(--purple-dark);
-      box-shadow: 0 3px 0 var(--purple-dark);
-      transform: scale(1.03);
-    }
-
-    .num-btn.taken {
-      background: rgba(255, 248, 231, 0.72);
-      border-color: rgba(59, 24, 95, 0.45);
-      color: #64748b;
-    }
-
-    .num-main {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1;
-    }
-
-    .num-btn.taken .num-main {
-      text-decoration: line-through;
-      font-size: 0.92rem;
-    }
+    .num-main { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; font-weight: 800; line-height: 1; }
+    .num-btn.taken .num-main { text-decoration: line-through; font-size: 0.92rem; }
 
     .num-sub {
       font-size: 0.56rem;
       font-weight: 800;
-      color: var(--purple-dark);
       max-width: 96%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
       margin-top: 2px;
     }
-
-    .num-btn.free .num-sub {
-      color: #064e3b;
-      font-size: 0.55rem;
-    }
-
-    .num-btn.hidden {
-      display: none;
-    }
+    .num-btn.hidden { display: none; }
 
     .floating-bar {
       position: fixed;
@@ -366,88 +286,24 @@
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
       z-index: 40;
     }
+    .floating-bar.visible { display: flex; }
 
-    .floating-bar.visible {
-      display: flex;
-    }
-
-    .sel-info {
-      font-size: 0.78rem;
-      font-weight: 800;
-      line-height: 1.25;
-      min-width: 0;
-    }
-
-    .sel-info strong {
-      color: #be123c;
-      font-size: 0.88rem;
-    }
+    .sel-info { font-size: 0.78rem; font-weight: 800; line-height: 1.25; }
+    .sel-info strong { color: #be123c; font-size: 0.88rem; }
 
     .btn-wsp-float {
       background: #22c55e;
       color: #fff;
-      text-shadow: 0 1px 0 #14532d;
       border: 2.5px solid var(--purple-dark);
-      text-decoration: none;
       padding: 9px 12px;
       border-radius: 12px;
       font-weight: 900;
       font-size: 0.8rem;
+      cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 3px 0 var(--purple-dark);
-      flex-shrink: 0;
     }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(30, 12, 50, 0.72);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--cream);
-      border-top: 3px solid var(--purple-dark);
-      border-radius: 24px 24px 0 0;
-      max-width: 440px;
-      width: 100%;
-      padding: 20px 16px 26px;
-      text-align: center;
-    }
-
-    .modal h2 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.35rem;
-      margin-bottom: 6px;
-      color: var(--purple-dark);
-    }
-
-    .modal p {
-      font-size: 0.9rem;
-      font-weight: 700;
-      line-height: 1.4;
-      margin-bottom: 16px;
-    }
-
-    .btn-close {
-      width: 100%;
-      background: var(--yellow);
-      color: var(--purple-dark);
-      border: 2.5px solid var(--purple-dark);
-      padding: 11px;
-      border-radius: 12px;
-      font-weight: 900;
-      font-size: 0.9rem;
-      cursor: pointer;
-      box-shadow: 0 3px 0 var(--purple-dark);
-    }
+    .btn-wsp-float:disabled { opacity: 0.6; cursor: wait; }
 
     footer {
       margin-top: 16px;
@@ -460,41 +316,25 @@
   </style>
 </head>
 <body>
-
   <div class="bg-decor" id="bg-decor"></div>
 
   <div class="container">
     <header>
-      <div class="title-wrap">
-        <div class="title-top">🐾 Rifa Solidaria</div>
-        <div class="title-top">Por <span class="title-gumi">Gumi</span> ❤️</div>
-      </div>
-
+      <div class="title-top">🐾 Rifa Solidaria</div>
+      <div class="title-top">Por <span class="title-gumi">Gumi</span> ❤️</div>
       <div class="reason-pill">Gastos veterinarios e internación (ViLeF)</div>
-
-      <div class="prize-banner">
-        🏆 PREMIO: Frigobar Ranser 65L (usado, andando de 10)
-      </div>
-
-      <div class="delivery-note">
-        📍 Se retira por Caseros o flete a cargo del ganador
-      </div>
+      <div class="prize-banner">🏆 PREMIO: Frigobar Ranser 65L (usado, andando de 10)</div>
+      <div class="delivery-note">📍 Se retira por Caseros o flete a cargo del ganador</div>
 
       <div class="price-row">
-        <div class="price-box">
-          <span>1 Número</span>
-          <strong>$5.000</strong>
-        </div>
-        <div class="price-box promo">
-          <span>🔥 Promo 2x</span>
-          <strong>$9.000</strong>
-        </div>
+        <div class="price-box"><span>1 Número</span><strong>$5.000</strong></div>
+        <div class="price-box promo"><span>🔥 Promo 2x</span><strong>$9.000</strong></div>
       </div>
 
       <div class="alias-bar">
         <div class="alias-info">
           <small>Alias para transferir:</small>
-          <strong id="alias-val">isla.oro.bruja</strong>
+          <strong>isla.oro.bruja</strong>
         </div>
         <button class="btn-copy" onclick="copiarAlias()">Copiar Alias</button>
       </div>
@@ -502,12 +342,13 @@
 
     <div class="stats-bar">
       <div class="legend">
-        <div class="legend-item"><span class="dot free"></span> Libres: <span id="count-free">57</span></div>
-        <div class="legend-item"><span class="dot taken"></span> Vendidos: <span id="count-taken">43</span></div>
+        <div class="legend-item"><span class="dot free"></span> Libres: <span id="count-free">-</span></div>
+        <div class="legend-item"><span class="dot taken"></span> Ocupados: <span id="count-taken">-</span></div>
       </div>
       <button class="filter-btn" id="btn-filter" onclick="toggleFiltro()">Solo libres</button>
     </div>
 
+    <div class="loading-msg" id="loading-msg">Cargando números disponibles... 🐾</div>
     <div class="grid" id="grid"></div>
 
     <footer>
@@ -521,183 +362,145 @@
       <div id="sel-nums">Elegidos: <strong>00</strong></div>
       <div id="sel-total">Total: <strong>$5.000</strong></div>
     </div>
-    <a class="btn-wsp-float" id="btn-wsp-float" href="#" target="_blank">Pedir por WhatsApp</a>
-  </div>
-
-  <div class="modal-backdrop" id="modal" onclick="cerrarModal(event)">
-    <div class="modal">
-      <h2 id="modal-title">Número 00</h2>
-      <p id="modal-body"></p>
-      <button class="btn-close" onclick="document.getElementById('modal').classList.remove('open')">Cerrar</button>
-    </div>
+    <button class="btn-wsp-float" id="btn-wsp-float" onclick="reservarYEnviar()">Reservar y Pedir</button>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. CONFIGURACIÓN
-    // =========================================================================
+    const API_URL = "https://script.google.com/macros/s/AKfycbxOnpPBgRkggfQo4g5Kw_uctMY6kt68Js2KKG0viWSj3pxCzdkh4e-D97ergCYigXtmfg/exec";
     const WHATSAPP_NUMERO = "5491123923869";
     const ALIAS = "isla.oro.bruja";
 
-    // =========================================================================
-    // 2. LISTA DE NÚMEROS VENDIDOS (Frigobar)
-    // =========================================================================
-    const COMPRADORES = {
-      "00": "Pepe",
-      "01": "Rocco Ferrari",
-      "02": "Rocco Ferrari",
-      "03": "Yasu",
-      "04": "Thom",
-      "05": "Daniela Ventura",
-      "06": "Ayelen",
-      "07": "Ivi",
-      "08": "Abril Flores",
-      "09": "Anto",
-      "10": "Silvia Zelarayan",
-      "11": "Daniela Ventura",
-      "12": "Nico Febraio",
-      "13": "Ivi",
-      "14": "Wanda Bela",
-      "15": "Pepe",
-      "17": "Yami",
-      "19": "Ayelen",
-      "23": "Pepe",
-      "24": "Daniela Ventura",
-      "26": "Jackeline Vera",
-      "27": "Pepe",
-      "28": "Ayelen",
-      "31": "Silvita",
-      "33": "Daniela Ventura",
-      "39": "Mañuco",
-      "46": "Valentino",
-      "47": "Daniela Ventura",
-      "49": "Abril Flores",
-      "51": "Silvia Zelarayan",
-      "52": "Daniela Ventura",
-      "59": "Adri",
-      "64": "Daniela Ventura",
-      "66": "Silvita",
-      "67": "Ayelen",
-      "69": "Emi Boese",
-      "76": "Yami",
-      "79": "Daniela Ventura",
-      "88": "Adri",
-      "93": "Mañuco",
-      "94": "Thom",
-      "95": "Daniela Ventura",
-      "99": "Silvia Zelarayan"
-    };
-
-    // =========================================================================
-    // DECORACIÓN FLOTANTE
-    // =========================================================================
     const bgDecor = document.getElementById("bg-decor");
-    const iconos = ["🐾", "🐱", "✨", "💖", "❄️", "✨"];
-    for (let i = 0; i < 16; i++) {
+    const iconos = ["🐾", "🐱", "✨", "💖", "❄️"];
+    for (let i = 0; i < 14; i++) {
       const span = document.createElement("span");
       span.className = "floater";
       span.textContent = iconos[i % iconos.length];
-      span.style.left = `${(i * 6.5) % 95}%`;
-      span.style.fontSize = `${18 + (i % 4) * 6}px`;
-      span.style.animationDuration = `${11 + (i % 6) * 2.5}s`;
+      span.style.left = `${(i * 7) % 95}%`;
+      span.style.fontSize = `${18 + (i % 4) * 5}px`;
+      span.style.animationDuration = `${12 + (i % 5) * 2.5}s`;
       span.style.animationDelay = `-${i * 1.4}s`;
       bgDecor.appendChild(span);
     }
 
-    // =========================================================================
-    // LÓGICA DE LA GRILLA
-    // =========================================================================
-    const grid = document.getElementById("grid");
-    const countFreeEl = document.getElementById("count-free");
-    const countTakenEl = document.getElementById("count-taken");
-    const floatingBar = document.getElementById("floating-bar");
-    const selNumsEl = document.getElementById("sel-nums");
-    const selTotalEl = document.getElementById("sel-total");
-    const btnWspFloat = document.getElementById("btn-wsp-float");
-    const modal = document.getElementById("modal");
-    const modalTitle = document.getElementById("modal-title");
-    const modalBody = document.getElementById("modal-body");
-
+    let ocupados = {};
     let seleccionados = new Set();
     let soloLibres = false;
 
+    async function cargarDatos() {
+      try {
+        const res = await fetch(API_URL);
+        ocupados = await res.json();
+        document.getElementById("loading-msg").style.display = "none";
+        renderGrid();
+      } catch (err) {
+        document.getElementById("loading-msg").textContent = "Error al cargar. Recargá la página.";
+      }
+    }
+
     function calcularTotal(cantidad) {
-      const pares = Math.floor(cantidad / 2);
-      const sueltos = cantidad % 2;
-      return pares * 9000 + sueltos * 5000;
+      return Math.floor(cantidad / 2) * 9000 + (cantidad % 2) * 5000;
     }
 
     function actualizarBarraFlotante() {
+      const bar = document.getElementById("floating-bar");
       const arr = Array.from(seleccionados).sort();
       if (arr.length === 0) {
-        floatingBar.classList.remove("visible");
+        bar.classList.remove("visible");
         return;
       }
-
       const total = calcularTotal(arr.length);
-      selNumsEl.innerHTML = `Elegidos (${arr.length}): <strong>${arr.join(", ")}</strong>`;
-      selTotalEl.innerHTML = `Total: <strong>$${total.toLocaleString("es-AR")}</strong>`;
-
-      const textoNums = arr.length === 1 ? `el número *${arr[0]}*` : `los números *${arr.join(", ")}*`;
-      const msg = encodeURIComponent(
-        `Hola! Quiero reservar ${textoNums} ($${total.toLocaleString("es-AR")}) para la rifa del Frigobar por Gumi. Ya te paso el comprobante al alias ${ALIAS}!`
-      );
-      btnWspFloat.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${msg}`;
-      floatingBar.classList.add("visible");
+      document.getElementById("sel-nums").innerHTML = `Elegidos (${arr.length}): <strong>${arr.join(", ")}</strong>`;
+      document.getElementById("sel-total").innerHTML = `Total: <strong>$${total.toLocaleString("es-AR")}</strong>`;
+      bar.classList.add("visible");
     }
 
     function renderGrid() {
+      const grid = document.getElementById("grid");
       grid.innerHTML = "";
       let takenCount = 0;
 
       for (let i = 0; i < 100; i++) {
         const numStr = i.toString().padStart(2, "0");
-        const comprador = COMPRADORES[numStr];
-        const isTaken = Boolean(comprador);
+        const info = ocupados[numStr];
+        const isTaken = Boolean(info);
+        const isReserved = info && info.estado === "Reservado";
         const isSelected = seleccionados.has(numStr);
 
         if (isTaken) takenCount++;
 
         const btn = document.createElement("button");
-        btn.className = `num-btn ${isTaken ? "taken" : isSelected ? "selected" : "free"}`;
+        btn.className = `num-btn ${isReserved ? "reserved" : isTaken ? "taken" : isSelected ? "selected" : "free"}`;
         if (soloLibres && isTaken) btn.classList.add("hidden");
 
         if (isTaken) {
-          btn.innerHTML = `<span class="num-main">${numStr}</span><span class="num-sub">${comprador}</span>`;
-          btn.onclick = () => {
-            modalTitle.textContent = `Número ${numStr} vendido`;
-            modalBody.innerHTML = `Este número ya pertenece a <strong>${comprador}</strong>.<br>Tocá cualquiera de los verdes para elegir el tuyo.`;
-            modal.classList.add("open");
-          };
+          const etiqueta = isReserved ? "⏳ Reservado" : (info.nombre || "Vendido");
+          btn.innerHTML = `<span class="num-main">${numStr}</span><span class="num-sub">${etiqueta}</span>`;
+          btn.disabled = true;
         } else {
           btn.innerHTML = `<span class="num-main">${numStr}</span><span class="num-sub">${isSelected ? "Elegido" : "🐾"}</span>`;
           btn.onclick = () => {
-            if (seleccionados.has(numStr)) {
-              seleccionados.delete(numStr);
-            } else {
-              seleccionados.add(numStr);
-            }
+            if (seleccionados.has(numStr)) seleccionados.delete(numStr);
+            else seleccionados.add(numStr);
             renderGrid();
             actualizarBarraFlotante();
           };
         }
-
         grid.appendChild(btn);
       }
 
-      countTakenEl.textContent = takenCount;
-      countFreeEl.textContent = 100 - takenCount;
+      document.getElementById("count-taken").textContent = takenCount;
+      document.getElementById("count-free").textContent = 100 - takenCount;
+    }
+
+    async function reservarYEnviar() {
+      const arr = Array.from(seleccionados).sort();
+      if (arr.length === 0) return;
+
+      const btn = document.getElementById("btn-wsp-float");
+      btn.disabled = true;
+      btn.textContent = "Reservando...";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({ numeros: arr })
+        });
+        const result = await res.json();
+
+        if (!result.ok) {
+          alert(`¡Ups! Justo acaban de elegir el/los número(s): ${result.conflictos.join(", ")}. Elegí otro libre.`);
+          seleccionados.clear();
+          actualizarBarraFlotante();
+          await cargarDatos();
+          btn.disabled = false;
+          btn.textContent = "Reservar y Pedir";
+          return;
+        }
+
+        const total = calcularTotal(arr.length);
+        const textoNums = arr.length === 1 ? `el número *${arr[0]}*` : `los números *${arr.join(", ")}*`;
+        const msg = encodeURIComponent(
+          `Hola! Ya reservé ${textoNums} ($${total.toLocaleString("es-AR")}) para la rifa del Frigobar por Gumi. Te mando el comprobante al alias ${ALIAS}!`
+        );
+
+        seleccionados.clear();
+        actualizarBarraFlotante();
+        await cargarDatos();
+
+        window.location.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${msg}`;
+      } catch (err) {
+        alert("Hubo un problema de conexión. Intentá de nuevo.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Reservar y Pedir";
+      }
     }
 
     function toggleFiltro() {
       soloLibres = !soloLibres;
-      const btn = document.getElementById("btn-filter");
-      btn.classList.toggle("active", soloLibres);
+      document.getElementById("btn-filter").classList.toggle("active", soloLibres);
       renderGrid();
-    }
-
-    function cerrarModal(e) {
-      if (e.target === modal) modal.classList.remove("open");
     }
 
     function copiarAlias() {
@@ -707,7 +510,7 @@
       setTimeout(() => (btn.textContent = "Copiar Alias"), 2000);
     }
 
-    renderGrid();
+    cargarDatos();
   </script>
 </body>
 </html>
